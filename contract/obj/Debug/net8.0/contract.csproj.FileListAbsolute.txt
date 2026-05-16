@@ -9,3 +9,4 @@ E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contr
 E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\refint\contract.dll
 E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.pdb
 E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\ref\contract.dll
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.sourcelink.json

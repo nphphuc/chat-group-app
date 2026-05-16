@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("contract")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9511991f653f614b2aa51c5b17bdfb61080f41eb")]
 [assembly: System.Reflection.AssemblyProductAttribute("contract")]
 [assembly: System.Reflection.AssemblyTitleAttribute("contract")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
