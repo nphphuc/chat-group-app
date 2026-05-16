@@ -1,0 +1,11 @@
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\bin\Debug\net8.0\contract.deps.json
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\bin\Debug\net8.0\contract.dll
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\bin\Debug\net8.0\contract.pdb
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.GeneratedMSBuildEditorConfig.editorconfig
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.AssemblyInfoInputs.cache
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.AssemblyInfo.cs
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.csproj.CoreCompileInputs.cache
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.dll
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\refint\contract.dll
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\contract.pdb
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\contract\obj\Debug\net8.0\ref\contract.dll

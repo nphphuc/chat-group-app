@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "7qqD17Ey16Q=",
+  "success": true,
+  "projectFilePath": "E:\\FPTU\\s7\\topic-on-dotnet\\PRN222\\chat-group-app\\server\\server.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\HP\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\microsoft.visualstudio.azure.containers.tools.targets.1.22.1.nupkg.sha512"
+  ],
+  "logs": []
+}
