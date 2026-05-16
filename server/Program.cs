@@ -6,7 +6,8 @@ using System.Text.Json;
 
 TcpListener server = new TcpListener(IPAddress.Any, 5000);
 
-List<TcpClient> clients = new();
+//List<TcpClient> clients = new();
+List<ClientSession> sessions = new();
 
 server.Start();
 
@@ -16,7 +17,7 @@ while (true)
 {
     TcpClient client = await server.AcceptTcpClientAsync();
 
-    clients.Add(client);
+    //clients.Add(client);
 
     Console.WriteLine("Client connected.");
 
@@ -25,6 +26,8 @@ while (true)
 
 async Task HandleClientAsync(TcpClient client)
 {
+    ClientSession? session = null;
+
     try
     {
         NetworkStream stream = client.GetStream();
@@ -39,8 +42,8 @@ async Task HandleClientAsync(TcpClient client)
 
             if (bytesRead == 0)
             {
-                Console.WriteLine("Client disconnected.");
-                clients.Remove(client);
+                //Console.WriteLine("Client disconnected.");
+                //clients.Remove(client);
                 break;
             }
 
@@ -64,27 +67,71 @@ async Task HandleClientAsync(TcpClient client)
                 if (packet == null)
                     continue;
 
-                Console.WriteLine(
-                    $"[{packet.Username}]: {packet.Content}");
-
-                string outgoing =
-                    $"[{packet.Username}]: {packet.Content}\n";
-
-                byte[] data = Encoding.UTF8.GetBytes(outgoing);
-
-                foreach (TcpClient otherClient in clients)
+                // login
+                if (packet.Type == "LOGIN")
                 {
-                    if (otherClient == client)
+                    session = new ClientSession
+                    {
+                        Username = packet.Username,
+                        Client = client
+                    };
+                    sessions.Add(session);
+                    Console.WriteLine($"[{session.Username}] logged in.");
+                    continue;
+                }
+
+                // message
+                if (packet.Type == "MESSAGE")
+                {
+                    if (session == null)
                         continue;
 
-                    NetworkStream otherStream =
-                        otherClient.GetStream();
+                    ClientSession? target =
+                        sessions.FirstOrDefault(
+                            x => x.Username == packet.To);
 
-                    await otherStream.WriteAsync(
+                    if (target == null)
+                        continue;
+
+                    string outgoing =
+                        $"[{session.Username}]: {packet.Content}\n";
+
+                    byte[] data =
+                        Encoding.UTF8.GetBytes(outgoing);
+
+                    NetworkStream targetStream =
+                        target.Client.GetStream();
+
+                    await targetStream.WriteAsync(
                         data,
                         0,
                         data.Length);
+
+                    Console.WriteLine(
+                        $"{session.Username} -> {target.Username}: {packet.Content}");
                 }
+
+                //Console.WriteLine(
+                //    $"[{packet.Username}]: {packet.Content}");
+
+                //string outgoing =
+                //    $"[{packet.Username}]: {packet.Content}\n";
+
+                //byte[] data = Encoding.UTF8.GetBytes(outgoing);
+
+                //foreach (TcpClient otherClient in clients)
+                //{
+                //    if (otherClient == client)
+                //        continue;
+
+                //    NetworkStream otherStream =
+                //        otherClient.GetStream();
+
+                //    await otherStream.WriteAsync(
+                //        data,
+                //        0,
+                //        data.Length);
+                //}
             }
         }
     }
@@ -94,7 +141,12 @@ async Task HandleClientAsync(TcpClient client)
     }
     finally
     {
-        clients.Remove(client);
+        if (session != null)
+        {
+            sessions.Remove(session);
+            Console.WriteLine($"[{session.Username}] disconnected.");
+        }
+        //clients.Remove(client);
         client.Close();
     }
 }

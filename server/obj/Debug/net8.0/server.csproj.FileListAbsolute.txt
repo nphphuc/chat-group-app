@@ -16,3 +16,4 @@ E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\server\bin\Debug\net8.0\contrac
 E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\server\bin\Debug\net8.0\contract.pdb
 E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\server\obj\Debug\net8.0\server.csproj.AssemblyReference.cache
 E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\server\obj\Debug\net8.0\server.csproj.Up2Date
+E:\FPTU\s7\topic-on-dotnet\PRN222\chat-group-app\server\obj\Debug\net8.0\server.sourcelink.json
